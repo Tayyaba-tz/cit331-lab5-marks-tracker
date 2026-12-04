@@ -14,3 +14,32 @@ Error: playground.js:2 Uncaught ReferenceError: Cannot access 'isPass' before in
 
 Difference: The declaration of function can be called before actual function because js reads the whole script and make a mind map of the whole code. It knows that the function is present in its mind map, so it doesn't give error.
 Whereas, the arrow functions doesn't include in the mid map of js. So, it gives error.
+
+## Objects and JSON (Task 2)
+ 
+1. G2 and G3 look similar. Why did only G3 change the original object?
+- In G2, { ...record } makes a new object and copies the properties of record into it.
+- Changing copy.obtained changes the new object only. The original record.obtained stays the same.
+- In G3, same = record does not make a new object. Both variables point to the same object in memory.
+- So, when we change same.obtained, the value in record.obtained also changes.
+
+2. Why is F2 undefined, and how would you fix it?
+F2 is undefined because the broken object is accessing arrow function. We can fix it by chnaging the arrow function into normal function:
+const broken = {
+    label: "arrow",
+    read() {
+        return this.label;
+    }
+};
+
+3. When is ?? better than || ?
+- ?? is better when we want to use the default value only if the value is null or undefined.
+- || uses the default value for any falsy value, such as 0, false, or an empty string.
+
+4. Which error name did JSON.parse produce for single-quoted text?
+- It produces a SyntaxError.
+- JSON requires double quotes around property names and text values. Single quotes are not valid in JSON.
+
+5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
+- JSON.stringify() changes an object or array into a JSON text string.
+- JSON.parse() changes the saved JSON text back into a JavaScript object or array.
