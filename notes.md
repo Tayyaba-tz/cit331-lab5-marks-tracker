@@ -43,3 +43,7 @@ const broken = {
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
 - JSON.stringify() changes an object or array into a JSON text string.
 - JSON.parse() changes the saved JSON text back into a JavaScript object or array.
+
+## Sorting 
+
+When we use records directly instead of [...records], the sort() method changes the original array. This means that sorting the records in the view also changes the actual data, so records[0].id is no longer 1. Using [...records] creates a copy and keeps the original data unchanged.
