@@ -47,3 +47,6 @@ const broken = {
 ## Sorting 
 
 When we use records directly instead of [...records], the sort() method changes the original array. This means that sorting the records in the view also changes the actual data, so records[0].id is no longer 1. Using [...records] creates a copy and keeps the original data unchanged.
+
+## Testing form behavior
+All features were tested
