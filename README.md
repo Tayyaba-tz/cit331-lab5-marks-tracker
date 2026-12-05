@@ -6,7 +6,8 @@ Built for CIT331 Web Technologies, Lab 5.
 
 ## Live Site
 
-https://Tayyaba-tz.github.io/cit331-lab5-marks-tracker/
+**GitHub Pages:** https://Tayyaba-tz.github.io/cit331-lab5-marks-tracker/
+**Vercel:** https://marks-tracker-0035.vercel.app/
  
 ## Pages
  
