@@ -79,3 +79,19 @@ Two defences protected the website:
 - Attackers can change data using DevTools or send harmful data directly to the server.
 - Therefore, the server must also validate all received data before saving or using it.
 - We should never trust user input, even if it passes client-side validation.
+
+## Bug log (Task 7)
+
+| # | Symptom (what I saw) | Cause | Fix |
+|---|----------------------|-------|-----|
+| 1 | `double(4)` gave `undefined`, expected 8 | The arrow function has no return, so the result of `n * 2` is thrown away. | Add `return n * 2` |
+| 2 | `sortNumbers([10, 9, 100, 1])` gave `[1,10,100,9]`, expected `[1,9,10,100]` | `sort()` has no compare function so it is sorting items as text | Add a numeric compare function: `.sort((a, b) => a - b)` |
+| 3 | `isPass(50)` gave `false`, expected `true` | `>` only check greater than 50, and doesn't include 50 | Use `percentage >= 50` |
+| 4 | `total([1, 2, 3])` gave `null`, expected 6 | The loop uses `i <= numbers.length`, so it reads one index past the end | Use `i <= numbers.length-1` |
+| 5 | ... | ... | ... |
+| 6 | ... | ... | ... |
+| 7 | ... | ... | ... |
+| 8 | ... | ... | ... |
+| 9 | ... | ... | ... |
+| 10 | ... | ... | ... |
+ 
