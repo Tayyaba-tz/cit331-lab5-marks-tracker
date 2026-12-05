@@ -53,3 +53,6 @@ All features were tested
 
 ## Validation
 Anchor "^" matters because it checks the validation of a field from the start.
+
+## Testing backup tools
+All features of backup were tested successfully.
