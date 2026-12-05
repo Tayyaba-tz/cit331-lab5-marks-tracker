@@ -88,10 +88,10 @@ Two defences protected the website:
 | 2 | `sortNumbers([10, 9, 100, 1])` gave `[1,10,100,9]`, expected `[1,9,10,100]` | `sort()` has no compare function so it is sorting items as text | Add a numeric compare function: `.sort((a, b) => a - b)` |
 | 3 | `isPass(50)` gave `false`, expected `true` | `>` only check greater than 50, and doesn't include 50 | Use `percentage >= 50` |
 | 4 | `total([1, 2, 3])` gave `null`, expected 6 | The loop uses `i <= numbers.length`, so it reads one index past the end | Use `i <= numbers.length-1` |
-| 5 | ... | ... | ... |
-| 6 | ... | ... | ... |
-| 7 | ... | ... | ... |
-| 8 | ... | ... | ... |
+| 5 | `average([])` crashed with "Reduce of empty array with no initial value" | `reduce` has no starting value, and an empty array also means dividing by 0. | Add if-condition to return 0 for an empty array and give `reduce` an initial value of 0: `if (numbers.length === 0) return 0;` then `numbers.reduce((sum, n) => sum + n, 0) / numbers.length` |
+| 6 | `removeId(..., 1)` gave `[{id:1},{id:1}]`, expected `[{id:2}]` | `item.id = id` is an assignment, not a comparison. It overwrote every id with 1 and was always true | Compare and keep the others: `item.id !== id` |
+| 7 | `cheapNames` gave `undefined`, expected `["Tea"]` | `forEach` always returns `undefined` and doesn't build a new array. | Use `map`: `.filter(i => i.price < 100).map(i => i.name)` |
+| 8 | `withMarks` gave `[9,9]`, expected `[9,5]` | `const copy = record` doesn't copy anything. Both names point to the same object, so the original changed too. | Make a real copy: `const copy = { ...record };` |
 | 9 | ... | ... | ... |
 | 10 | ... | ... | ... |
  
