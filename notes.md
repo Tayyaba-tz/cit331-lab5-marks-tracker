@@ -50,3 +50,6 @@ When we use records directly instead of [...records], the sort() method changes 
 
 ## Testing form behavior
 All features were tested
+
+## Validation
+Anchor "^" matters because it checks the validation of a field from the start.
