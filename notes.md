@@ -10,6 +10,7 @@
 | Order of D1 to D5 | D1 | D2 | D3 | D5 | D4 |
 
 ## Hoisting
+
 Error: playground.js:2 Uncaught ReferenceError: Cannot access 'isPass' before initialization
 
 Difference: The declaration of function can be called before actual function because js reads the whole script and make a mind map of the whole code. It knows that the function is present in its mind map, so it doesn't give error.
@@ -49,10 +50,32 @@ const broken = {
 When we use records directly instead of [...records], the sort() method changes the original array. This means that sorting the records in the view also changes the actual data, so records[0].id is no longer 1. Using [...records] creates a copy and keeps the original data unchanged.
 
 ## Testing form behavior
+
 All features were tested
 
 ## Validation
+
 Anchor "^" matters because it checks the validation of a field from the start.
 
 ## Testing backup tools
+
 All features of backup were tested successfully.
+
+## Storage and Security
+
+1. Why did the hostile record not appear?
+- The hostile record contained a malicious HTML tag in the course name.
+- When the page loaded, JavaScript checked the saved records.
+- The validation rejected the record because its course name was not valid.
+- The valid CIT331 record passed the validation and appeared on the page.
+
+2. Which two defences protected you: validating on load, and textContent?
+Two defences protected the website:
+- Validating on load: JavaScript checked the saved data before using it. It rejected invalid or harmful records.
+- textContent: It displays user input as normal text instead of treating it as HTML code. This prevents malicious HTML and scripts from running on the page.
+
+3. Why is validating on the client alone never enough?
+- Client-side validation can be bypassed by attackers.
+- Attackers can change data using DevTools or send harmful data directly to the server.
+- Therefore, the server must also validate all received data before saving or using it.
+- We should never trust user input, even if it passes client-side validation.
