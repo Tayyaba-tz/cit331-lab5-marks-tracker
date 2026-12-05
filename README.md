@@ -3,6 +3,10 @@
 A small JavaScript application that records assessment marks.
  
 Built for CIT331 Web Technologies, Lab 5.
+
+## Live Site
+
+https://Tayyaba-tz.github.io/cit331-lab5-marks-tracker/
  
 ## Pages
  
