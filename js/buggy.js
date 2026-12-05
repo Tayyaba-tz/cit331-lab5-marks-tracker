@@ -17,7 +17,7 @@ function isPass(percentage) {
 // Bug 4
 function total(numbers) {
     let sum = 0;
-    for (let i = 0; i <= numbers.length-1; i++) {
+    for (let i = 0; i <= numbers.length - 1; i++) {
         sum += numbers[i];
     }
     return sum;
@@ -48,12 +48,12 @@ function withMarks(record, marks) {
 
 // Bug 9
 function parseOrEmpty(text) {
-    return JSON.parse(text);
+    try { return JSON.parse(text); } catch { return []; }
 }
 
 // Bug 10
 function isCourseCode(code) {
-    return /[A-Z]{3}\d{3}/.test(code);
+    return /^[A-Z]{3}\d{3}$/.test(code);
 }
 
 // ---------------- Tests: do not edit below this line ----------------

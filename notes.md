@@ -92,6 +92,5 @@ Two defences protected the website:
 | 6 | `removeId(..., 1)` gave `[{id:1},{id:1}]`, expected `[{id:2}]` | `item.id = id` is an assignment, not a comparison. It overwrote every id with 1 and was always true | Compare and keep the others: `item.id !== id` |
 | 7 | `cheapNames` gave `undefined`, expected `["Tea"]` | `forEach` always returns `undefined` and doesn't build a new array. | Use `map`: `.filter(i => i.price < 100).map(i => i.name)` |
 | 8 | `withMarks` gave `[9,9]`, expected `[9,5]` | `const copy = record` doesn't copy anything. Both names point to the same object, so the original changed too. | Make a real copy: `const copy = { ...record };` |
-| 9 | ... | ... | ... |
-| 10 | ... | ... | ... |
- 
+| 9 | `parseOrEmpty("not json")` threw "Unexpected token", expected `[]` | `JSON.parse` throws a SyntaxError on invalid text and nothing catches it. | Wrap it: `try { return JSON.parse(text); } catch { return []; }` |
+| 10 | `isCourseCode("CIT3315")` gave `true`, expected `false` | The regex has no anchors, so it matches `CIT331` inside the longer string. | Add anchor at both ends: `/^[A-Z]{3}\d{3}$/` |
